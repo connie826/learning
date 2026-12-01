@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>🚀 快樂學習探索大廳</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts 繁體中文思源黑體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(155deg, #f0f9ff 0%, #fefce8 50%, #fdf2f8 100%);
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 隱藏水平捲動條但保留滑動功能（適合手機橫向滑動篩選標籤） */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 卡片按壓回饋動畫 */
+    .course-card {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .course-card:active {
+      transform: scale(0.97);
+    }
+    @media (hover: hover) {
+      .course-card:hover {
+        transform: translateY(-4px);
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-sky-200">
+
+  <!-- ==================== 頂部導覽與標題區 ==================== -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/70 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+      <div class="flex items-center justify-between gap-3">
+        <!-- 網站主標題 -->
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-2xl sm:text-3xl shadow-md shrink-0">
+            🚀
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-xl sm:text-2xl font-black tracking-tight text-slate-800 truncate">
+              快樂學習探索大廳
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500 font-medium truncate">
+              選一張卡片，開始今天的闖關練習吧！
+            </p>
+          </div>
+        </div>
+
+        <!-- 右上角家長管理切換按鈕 -->
+        <button
+          id="adminToggleBtn"
+          type="button"
+          class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-600 transition border border-slate-200/80 shadow-xs"
+        >
+          <span>⚙️</span>
+          <span id="adminToggleText">家長管理</span>
+        </button>
+      </div>
+
+      <!-- 搜尋欄與科目篩選標籤列 -->
+      <div class="mt-3 sm:mt-4 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4">
+        <!-- 快速搜尋框 -->
+        <div class="relative sm:w-64 shrink-0">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none">🔍</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="找課程或單字..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-100/90 focus:bg-white border border-slate-200 focus:border-sky-400 focus:ring-2 focus:ring-sky-200 outline-none text-sm font-medium transition"
+          />
+        </div>
+
+        <!-- 動態科目篩選膠囊按鈕（手機可左右滑動） -->
+        <div id="subjectTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+          <!-- 由 JavaScript 動態渲染 -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 家長管理專屬工具列（預設隱藏） ==================== -->
+  <section id="adminBanner" class="hidden bg-amber-50 border-b-2 border-amber-200 shadow-inner">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-xs font-bold">管理模式開啟中</span>
+            <h2 class="text-base font-bold text-amber-950">自由新增、編輯或調整卡片順序</h2>
+          </div>
+          <p class="text-xs text-amber-800 mt-1">
+            修改會自動儲存在這台裝置；若要同步到其他手機或平板，請點「複製同步程式碼」更新主檔案。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="openAddModalBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-sm font-bold shadow-sm transition"
+          >
+            <span>➕</span> 新增學習網頁
+          </button>
+
+          <button
+            id="copyCodeBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-sm font-bold shadow-sm transition"
+          >
+            <span>📋</span> 複製同步程式碼
+          </button>
+
+          <button
+            id="resetDefaultBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-sm font-bold transition"
+          >
+            <span>🔄</span> 還原預設清單
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 主要卡片網格區 ==================== -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- 學習卡片列表 -->
+    <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      <!-- 由 JavaScript 動態渲染 -->
+    </div>
+
+    <!-- 查無資料時的友善提示 -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white/80 rounded-3xl border border-slate-200/70 shadow-xs">
+      <div class="text-5xl mb-3">🔎</div>
+      <h3 class="text-lg font-bold text-slate-700">找不到符合的學習卡片</h3>
+      <p class="text-sm text-slate-500 mt-1">試試看切換其他科目標籤，或清除搜尋關鍵字吧！</p>
+      <button
+        id="clearFilterBtn"
+        type="button"
+        class="mt-4 px-5 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold shadow-xs transition"
+      >
+        顯示全部課程
+      </button>
+    </div>
+  </main>
+
+  <!-- 頁尾說明 -->
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 pb-8 pt-2 text-center text-xs text-slate-400">
+    💡 小提示：將此頁面「加入主畫面」，就能像 App 一樣在手機或平板全螢幕開啟！
+  </footer>
+
+  <!-- ==================== 彈窗 1：家長防誤觸驗證 ==================== -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
+      <div class="text-center">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mb-3">
+          🔐
+        </div>
+        <h3 class="text-xl font-black text-slate-800">家長管理驗證</h3>
+        <p class="text-sm text-slate-500 mt-1">請回答下方算式或輸入預設密碼 <span class="font-bold text-slate-700">1234</span></p>
+      </div>
+
+      <form id="authForm" class="mt-5 space-y-4">
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+          <span id="mathQuestion" class="text-2xl font-black text-indigo-600 tracking-wider">8 × 7 = ?</span>
+          <p class="text-[11px] text-slate-400 mt-1">（家長提示：答案為 <span id="mathHint">56</span> 或輸入 1234）</p>
+        </div>
+
+        <div>
+          <input
+            id="authInput"
+            type="number"
+            inputmode="numeric"
+            required
+            placeholder="請輸入數字答案..."
+            class="w-full px-4 py-3 rounded-2xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 text-center text-lg font-bold outline-none"
+          />
+          <p id="authError" class="hidden text-xs text-rose-600 font-bold text-center mt-1.5">答案不正確，請再試一次！</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button
+            type="button"
+            id="cancelAuthBtn"
+            class="py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition"
+          >
+            取消
+          </button>
+          <button
+            type="submit"
+            class="py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition"
+          >
+            確認進入
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 2：新增 / 編輯學習卡片 ==================== -->
+  <div id="itemModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl border border-slate-100">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 id="itemModalTitle" class="text-xl font-black text-slate-800">➕ 新增學習網頁</h3>
+        <button id="closeItemModalBtn" type="button" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 font-bold">
+          ✕
+        </button>
+      </div>
+
+      <form id="itemForm" class="mt-4 space-y-4">
+        <input type="hidden" id="editItemId" />
+
+        <!-- 網頁標題 -->
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">學習網頁名稱 <span class="text-rose-500">*</span></label>
+          <input
+            id="fieldTitle"
+            type="text"
+            required
+            placeholder="例如：英文單字 1200、自然第三單元"
+            class="w-full px-4 py-2.5 rounded-2xl border border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 text-sm font-medium outline-none"
+          />
+        </div>
+
+        <!-- 網址 URL -->
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">網頁連結 (URL) <span class="text-rose-500">*</span></label>
+          <input
+            id="fieldUrl"
+            type="url"
+            required
+            placeholder="https://..."
+            class="w-full px-4 py-2.5 rounded-2xl border border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 text-sm font-medium outline-none"
+          />
+        </div>
+
+        <!-- 科目分類（快速點選 + 自訂輸入） -->
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1.5">科目分類 <span class="text-rose-500">*</span></label>
+          <div class="flex flex-wrap gap-1.5 mb-2" id="subjectPresets">
+            <button type="button" data-subj="英文" class="subj-preset px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">🔤 英文</button>
+            <button type="button" data-subj="自然" class="subj-preset px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">🔬 自然</button>
+            <button type="button" data-subj="國語" class="subj-preset px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">📖 國語</button>
+            <button type="button" data-subj="數學" class="subj-preset px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100">🔢 數學</button>
+            <button type="button" data-subj="社會" class="subj-preset px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100">🌍 社會</button>
+          </div>
+          <input
+            id="fieldSubject"
+            type="text"
+            required
+            placeholder="點選上方科目，或直接輸入新科目（如：音樂、程式）"
+            class="w-full px-4 py-2.5 rounded-2xl border border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 text-sm font-medium outline-none"
+          />
+        </div>
+
+        <!-- 選填小標籤（例如年級、進度） -->
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">小標籤（選填，可填年級或版本）</label>
+          <input
+            id="fieldTag"
+            type="text"
+            placeholder="例如：五年級、期中考、每日任務"
+            class="w-full px-4 py-2.5 rounded-2xl border border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 text-sm font-medium outline-none"
+          />
+        </div>
+
+        <!-- 簡短說明 -->
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">一句話介紹</label>
+          <input
+            id="fieldDesc"
+            type="text"
+            placeholder="讓孩子知道點進去可以玩什麼練習..."
+            class="w-full px-4 py-2.5 rounded-2xl border border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 text-sm font-medium outline-none"
+          />
+        </div>
+
+        <!-- 圖示 Emoji 選擇器 -->
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1.5">選擇代表圖示</label>
+          <div class="flex items-center gap-2 mb-2">
+            <input
+              id="fieldIcon"
+              type="text"
+              maxlength="4"
+              value="🎯"
+              class="w-16 text-center py-2 rounded-2xl border border-slate-300 text-2xl bg-slate-50 font-bold outline-none"
+            />
+            <span class="text-xs text-slate-500">點擊下方常用圖示，或在左框輸入任意 Emoji：</span>
+          </div>
+          <div id="emojiGrid" class="grid grid-cols-8 gap-1.5 p-2.5 rounded-2xl bg-slate-50 border border-slate-200">
+            <!-- 由 JS 填入 16 個常用圖示 -->
+          </div>
+        </div>
+
+        <!-- 卡片主題色彩 -->
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1.5">卡片主題色</label>
+          <div id="colorPicker" class="flex flex-wrap gap-2.5">
+            <!-- 由 JS 填入色票 -->
+          </div>
+          <input type="hidden" id="fieldColor" value="sky" />
+        </div>
+
+        <!-- 儲存與取消按鈕 -->
+        <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-100">
+          <button
+            type="button"
+            id="cancelItemBtn"
+            class="py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition"
+          >
+            取消
+          </button>
+          <button
+            type="submit"
+            class="py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm shadow-md transition"
+          >
+            儲存卡片
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 3：確認刪除 / 確認還原提示框 ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center">
+      <div class="text-4xl mb-2">⚠️</div>
+      <h3 id="confirmTitle" class="text-lg font-black text-slate-800">確定要執行此操作嗎？</h3>
+      <p id="confirmMessage" class="text-sm text-slate-500 mt-1.5"></p>
+      <div class="grid grid-cols-2 gap-2.5 mt-5">
+        <button id="confirmCancelBtn" type="button" class="py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+          先不要
+        </button>
+        <button id="confirmOkBtn" type="button" class="py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">
+          確定執行
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 底部浮動通知 (Toast) ==================== -->
+  <div
+    id="toast"
+    class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900/90 text-white text-sm font-bold shadow-xl opacity-0 transition-opacity duration-200 text-center max-w-[90vw]"
+  >
+    已儲存變更
+  </div>
+
+  <!-- ==================== 核心應用程式邏輯 ==================== -->
+  <script>
+    /**
+     * ============================================================================
+     * 【家長預設學習清單】
+     * 若您日後想直接修改原始檔，或從「家長管理 -> 複製同步程式碼」貼上更新，
+     * 只需替換下方 DEFAULT_ITEMS 陣列內容即可跨所有手機與平板同步！
+     * ============================================================================
+     */
+    const DEFAULT_ITEMS = [
+      {
+        id: 'item-1',
+        title: '自然互動練習',
+        subject: '自然',
+        icon: '🔬',
+        tag: '互動複習',
+        desc: '自然科學重點整理與互動闖關測驗',
+        url: 'https://share.gemini.google/SrE1Xv2R1g8J',
+        color: 'emerald'
+      },
+      {
+        id: 'item-2',
+        title: '自然精靈學院',
+        subject: '自然',
+        icon: '🧚',
+        tag: '冒險遊戲',
+        desc: '進入自然精靈學院探索科學奧秘',
+        url: 'https://jerryyang2.github.io/science-sprite-academy/',
+        color: 'teal'
+      },
+      {
+        id: 'item-3',
+        title: '國語課文與成語闖關',
+        subject: '國語',
+        icon: '📖',
+        tag: '國語練習',
+        desc: '生字語詞、成語練習與閱讀理解測驗',
+        url: 'https://share.gemini.google/VyecHWVub2on',
+        color: 'rose'
+      },
+      {
+        id: 'item-4',
+        title: '莊老師英文',
+        subject: '英文',
+        icon: '👩‍🏫',
+        tag: '課程複習',
+        desc: '跟著莊老師複習單字、句型與自然發音',
+        url: 'https://share.gemini.google/mC7IeTp5TTR5',
+        color: 'indigo'
+      },
+      {
+        id: 'item-5',
+        title: '英文單字 1200',
+        subject: '英文',
+        icon: '🔤',
+        tag: '每日單字',
+        desc: '挑戰 1200 單字，含發音、聽力與拼字訓練',
+        url: 'https://share.gemini.google/AqjY5lHuO1NO',
+        color: 'amber'
+      }
+    ];
+
+    // 本機儲存鍵名（若未來更新 DEFAULT_ITEMS 版本，可確保新項目順利載入）
+    const STORAGE_KEY = 'kids_learning_portal_items_v1';
+
+    // 主題配色對應表（確保 Tailwind 類別完整可用）
+    const COLOR_THEMES = {
+      emerald: {
+        label: '翠綠',
+        dot: 'bg-emerald-500',
+        topBar: 'bg-emerald-500',
+        iconBg: 'bg-emerald-100 text-emerald-700',
+        badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        btn: 'bg-emerald-500 hover:bg-emerald-600 text-white'
+      },
+      teal: {
+        label: '湖水綠',
+        dot: 'bg-teal-500',
+        topBar: 'bg-teal-500',
+        iconBg: 'bg-teal-100 text-teal-700',
+        badge: 'bg-teal-50 text-teal-700 border-teal-200',
+        btn: 'bg-teal-500 hover:bg-teal-600 text-white'
+      },
+      sky: {
+        label: '天空藍',
+        dot: 'bg-sky-500',
+        topBar: 'bg-sky-500',
+        iconBg: 'bg-sky-100 text-sky-700',
+        badge: 'bg-sky-50 text-sky-700 border-sky-200',
+        btn: 'bg-sky-500 hover:bg-sky-600 text-white'
+      },
+      indigo: {
+        label: '靛青藍',
+        dot: 'bg-indigo-500',
+        topBar: 'bg-indigo-500',
+        iconBg: 'bg-indigo-100 text-indigo-700',
+        badge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        btn: 'bg-indigo-500 hover:bg-indigo-600 text-white'
+      },
+      rose: {
+        label: '珊瑚紅',
+        dot: 'bg-rose-500',
+        topBar: 'bg-rose-500',
+        iconBg: 'bg-rose-100 text-rose-700',
+        badge: 'bg-rose-50 text-rose-700 border-rose-200',
+        btn: 'bg-rose-500 hover:bg-rose-600 text-white'
+      },
+      amber: {
+        label: '陽光橘',
+        dot: 'bg-amber-500',
+        topBar: 'bg-amber-500',
+        iconBg: 'bg-amber-100 text-amber-700',
+        badge: 'bg-amber-50 text-amber-700 border-amber-200',
+        btn: 'bg-amber-500 hover:bg-amber-600 text-white'
+      },
+      purple: {
+        label: '薰衣草紫',
+        dot: 'bg-purple-500',
+        topBar: 'bg-purple-500',
+        iconBg: 'bg-purple-100 text-purple-700',
+        badge: 'bg-purple-50 text-purple-700 border-purple-200',
+        btn: 'bg-purple-500 hover:bg-purple-600 text-white'
+      }
+    };
+
+    // 科目對應預設小圖示
+    const SUBJECT_ICONS = {
+      '自然': '🔬',
+      '國語': '📖',
+      '英文': '🔤',
+      '數學': '🔢',
+      '社會': '🌍',
+      '程式': '💻',
+      '音樂': '🎵'
+    };
+
+    // 表單快速選擇的 16 個常見學習圖示
+    const EMOJI_PRESETS = [
+      '🔬', '🧚', '📖', '👩‍🏫', '🔤', '🔢', '🌍', '🚀',
+      '🎯', '🧩', '🎨', '🎵', '🦕', '🌟', '🏆', '💡'
+    ];
+
+    // 應用程式狀態
+    let state = {
+      items: [],
+      selectedSubject: 'ALL',
+      searchQuery: '',
+      isAdmin: false,
+      mathAnswer: 56
+    };
+
+    // ==================== 資料讀取與儲存 ====================
+    function loadItems() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            state.items = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('無法讀取本機儲存清單，改用預設清單：', e);
+      }
+      state.items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+    }
+
+    function saveItems() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
+      } catch (e) {
+        console.error('儲存失敗：', e);
+        showToast('⚠️ 瀏覽器空間不足，無法自動儲存');
+      }
+    }
+
+    // ==================== 提示訊息 (Toast) ====================
+    let toastTimer = null;
+    function showToast(message) {
+      const toastEl = document.getElementById('toast');
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0');
+      toastEl.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100');
+        toastEl.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    // ==================== 動態科目篩選標籤列渲染 ====================
+    function renderSubjectTabs() {
+      const container = document.getElementById('subjectTabs');
+      // 統計各科目數量並保持出現順序
+      const subjectCounts = new Map();
+      state.items.forEach((item) => {
+        const subj = (item.subject || '其他').trim();
+        subjectCounts.set(subj, (subjectCounts.get(subj) || 0) + 1);
+      });
+
+      // 若目前選中的科目已被刪除，自動切回全部
+      if (state.selectedSubject !== 'ALL' && !subjectCounts.has(state.selectedSubject)) {
+        state.selectedSubject = 'ALL';
+      }
+
+      const tabs = [
+        { key: 'ALL', label: `🌟 全部 (${state.items.length})` }
+      ];
+
+      subjectCounts.forEach((count, subj) => {
+        const icon = SUBJECT_ICONS[subj] || '📚';
+        tabs.push({
+          key: subj,
+          label: `${icon} ${subj} (${count})`
+        });
+      });
+
+      container.innerHTML = tabs
+        .map((tab) => {
+          const isActive = state.selectedSubject === tab.key;
+          const activeClass = isActive
+            ? 'bg-sky-500 text-white shadow-sm border-sky-500'
+            : 'bg-white text-slate-600 hover:bg-slate-100 border-slate-200';
+          return `
+            <button
+              type="button"
+              data-subject-tab="${escapeHtml(tab.key)}"
+              class="shrink-0 px-4 py-2 rounded-2xl text-sm font-bold border transition ${activeClass}"
+            >
+              ${escapeHtml(tab.label)}
+            </button>
+          `;
+        })
+        .join('');
+
+      // 綁定點擊篩選事件
+      container.querySelectorAll('[data-subject-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedSubject = btn.getAttribute('data-subject-tab');
+          renderSubjectTabs();
+          renderCards();
+        });
+      });
+    }
+
+    // ==================== 學習卡片網格渲染 ====================
+    function renderCards() {
+      const grid = document.getElementById('cardsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const query = state.searchQuery.trim().toLowerCase();
+
+      const filtered = state.items.filter((item) => {
+        const matchSubject =
+          state.selectedSubject === 'ALL' || (item.subject || '其他').trim() === state.selectedSubject;
+        const matchQuery =
+          !query ||
+          (item.title || '').toLowerCase().includes(query) ||
+          (item.subject || '').toLowerCase().includes(query) ||
+          (item.tag || '').toLowerCase().includes(query) ||
+          (item.desc || '').toLowerCase().includes(query);
+        return matchSubject && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered
+        .map((item) => {
+          const theme = COLOR_THEMES[item.color] || COLOR_THEMES.sky;
+          const globalIndex = state.items.findIndex((x) => x.id === item.id);
+          const isFirst = globalIndex === 0;
+          const isLast = globalIndex === state.items.length - 1;
+
+          // 管理模式下的控制按鈕列
+          const adminControls = state.isAdmin
+            ? `
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-1.5" onclick="event.stopPropagation()">
+                <div class="flex items-center gap-1">
+                  <button
+                    type="button"
+                    data-action="move-up"
+                    data-id="${escapeHtml(item.id)}"
+                    ${isFirst ? 'disabled' : ''}
+                    title="往前移動"
+                    class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-35 flex items-center justify-center text-sm font-bold transition"
+                  >⬆️</button>
+                  <button
+                    type="button"
+                    data-action="move-down"
+                    data-id="${escapeHtml(item.id)}"
+                    ${isLast ? 'disabled' : ''}
+                    title="往後移動"
+                    class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-35 flex items-center justify-center text-sm font-bold transition"
+                  >⬇️</button>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-action="edit"
+                    data-id="${escapeHtml(item.id)}"
+                    class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition"
+                  >✏️ 編輯</button>
+                  <button
+                    type="button"
+                    data-action="delete"
+                    data-id="${escapeHtml(item.id)}"
+                    class="px-3 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold transition"
+                  >🗑️ 刪除</button>
+                </div>
+              </div>
+            `
+            : '';
+
+          // 卡片本體（一般模式下整張卡片可點擊並開新分頁）
+          return `
+            <article
+              class="course-card group relative bg-white rounded-3xl shadow-sm hover:shadow-xl border border-slate-200/80 overflow-hidden flex flex-col justify-between ${state.isAdmin ? '' : 'cursor-pointer'}"
+              ${state.isAdmin ? '' : `data-open-url="${escapeHtml(item.url)}"`}
+            >
+              <!-- 頂部彩色識別條 -->
+              <div class="h-2.5 w-full ${theme.topBar}"></div>
+
+              <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <!-- 圖示與科目標籤列 -->
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl ${theme.iconBg} flex items-center justify-center text-3xl sm:text-4xl shadow-xs shrink-0">
+                      ${escapeHtml(item.icon || '📚')}
+                    </div>
+
+                    <div class="flex flex-wrap justify-end gap-1.5">
+                      <span class="px-2.5 py-1 rounded-xl text-xs font-bold border ${theme.badge}">
+                        ${escapeHtml(item.subject || '綜合')}
+                      </span>
+                      ${
+                        item.tag
+                          ? `<span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200/80">${escapeHtml(item.tag)}</span>`
+                          : ''
+                      }
+                    </div>
+                  </div>
+
+                  <!-- 課程標題與簡介 -->
+                  <h3 class="mt-4 text-lg sm:text-xl font-black text-slate-800 leading-snug group-hover:text-sky-700 transition-colors">
+                    ${escapeHtml(item.title)}
+                  </h3>
+                  <p class="mt-1.5 text-sm text-slate-500 leading-relaxed line-clamp-2">
+                    ${escapeHtml(item.desc || '點擊卡片開始互動學習練習！')}
+                  </p>
+                </div>
+
+                <!-- 開始練習行動按鈕 -->
+                <div class="mt-5">
+                  <a
+                    href="${escapeHtml(item.url)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onclick="event.stopPropagation()"
+                    class="w-full py-3 px-4 rounded-2xl ${theme.btn} font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-xs transition"
+                  >
+                    <span>開始練習</span>
+                    <span class="text-xs">▶</span>
+                  </a>
+                </div>
+
+                ${adminControls}
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      // 綁定卡片點擊（一般模式下點卡片任何空白處都能開啟連結）
+      grid.querySelectorAll('[data-open-url]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const url = card.getAttribute('data-open-url');
+          if (url) {
+            window.open(url, '_blank', 'noopener,noreferrer');
+          }
+        });
+      });
+
+      // 綁定管理模式操作按鈕
+      grid.querySelectorAll('[data-action]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const action = btn.getAttribute('data-action');
+          const id = btn.getAttribute('data-id');
+          handleAdminCardAction(action, id);
+        });
+      });
+    }
+
+    // ==================== 管理模式卡片動作（排序/編輯/刪除） ====================
+    function handleAdminCardAction(action, id) {
+      const idx = state.items.findIndex((item) => item.id === id);
+      if (idx === -1) return;
+
+      if (action === 'move-up' && idx > 0) {
+        [state.items[idx - 1], state.items[idx]] = [state.items[idx], state.items[idx - 1]];
+        saveItems();
+        renderCards();
+        showToast('⬆️ 已往前調整順序');
+      } else if (action === 'move-down' && idx < state.items.length - 1) {
+        [state.items[idx + 1], state.items[idx]] = [state.items[idx], state.items[idx + 1]];
+        saveItems();
+        renderCards();
+        showToast('⬇️ 已往後調整順序');
+      } else if (action === 'edit') {
+        openItemModal(state.items[idx]);
+      } else if (action === 'delete') {
+        const target = state.items[idx];
+        openConfirmModal(
+          '刪除學習卡片',
+          `確定要刪除「${target.title}」嗎？刪除後可隨時重新新增或還原預設清單。`,
+          () => {
+            state.items.splice(idx, 1);
+            saveItems();
+            renderSubjectTabs();
+            renderCards();
+            showToast(`🗑️ 已刪除「${target.title}」`);
+          }
+        );
+      }
+    }
+
+    // ==================== 家長防誤觸驗證邏輯 ====================
+    function generateMathChallenge() {
+      const a = Math.floor(Math.random() * 6) + 4; // 4~9
+      const b = Math.floor(Math.random() * 6) + 4; // 4~9
+      state.mathAnswer = a * b;
+      document.getElementById('mathQuestion').textContent = `${a} × ${b} = ?`;
+      document.getElementById('mathHint').textContent = String(state.mathAnswer);
+    }
+
+    function setAdminMode(enabled) {
+      state.isAdmin = enabled;
+      const banner = document.getElementById('adminBanner');
+      const toggleBtn = document.getElementById('adminToggleBtn');
+      const toggleText = document.getElementById('adminToggleText');
+
+      if (enabled) {
+        banner.classList.remove('hidden');
+        toggleBtn.classList.remove('bg-slate-100', 'text-slate-600');
+        toggleBtn.classList.add('bg-amber-500', 'text-white', 'border-amber-500');
+        toggleText.textContent = '退出管理';
+        showToast('🔓 已進入家長管理模式');
+      } else {
+        banner.classList.add('hidden');
+        toggleBtn.classList.add('bg-slate-100', 'text-slate-600');
+        toggleBtn.classList.remove('bg-amber-500', 'text-white', 'border-amber-500');
+        toggleText.textContent = '家長管理';
+      }
+      renderCards();
+    }
+
+    // ==================== 新增 / 編輯卡片彈窗邏輯 ====================
+    function initFormPickers() {
+      // 初始化 Emoji 網格
+      const emojiGrid = document.getElementById('emojiGrid');
+      emojiGrid.innerHTML = EMOJI_PRESETS.map(
+        (emoji) => `
+          <button
+            type="button"
+            data-emoji="${emoji}"
+            class="h-10 rounded-xl bg-white hover:bg-sky-100 border border-slate-200 text-xl flex items-center justify-center transition"
+          >${emoji}</button>
+        `
+      ).join('');
+
+      emojiGrid.querySelectorAll('[data-emoji]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('fieldIcon').value = btn.getAttribute('data-emoji');
+        });
+      });
+
+      // 初始化主題色票
+      const colorPicker = document.getElementById('colorPicker');
+      colorPicker.innerHTML = Object.entries(COLOR_THEMES)
+        .map(
+          ([key, theme]) => `
+            <button
+              type="button"
+              data-color-key="${key}"
+              class="color-option inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 transition"
+            >
+              <span class="w-3.5 h-3.5 rounded-full ${theme.dot}"></span>
+              <span>${theme.label}</span>
+            </button>
+          `
+        )
+        .join('');
+
+      colorPicker.querySelectorAll('[data-color-key]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectColorOption(btn.getAttribute('data-color-key'));
+        });
+      });
+
+      // 科目快速按鈕
+      document.querySelectorAll('.subj-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const subj = btn.getAttribute('data-subj');
+          document.getElementById('fieldSubject').value = subj;
+          if (SUBJECT_ICONS[subj]) {
+            document.getElementById('fieldIcon').value = SUBJECT_ICONS[subj];
+          }
+        });
+      });
+    }
+
+    function selectColorOption(colorKey) {
+      document.getElementById('fieldColor').value = colorKey;
+      document.querySelectorAll('.color-option').forEach((btn) => {
+        const isMatch = btn.getAttribute('data-color-key') === colorKey;
+        btn.classList.toggle('ring-2', isMatch);
+        btn.classList.toggle('ring-sky-500', isMatch);
+        btn.classList.toggle('bg-sky-50', isMatch);
+      });
+    }
+
+    function openItemModal(item = null) {
+      const modal = document.getElementById('itemModal');
+      const modalTitle = document.getElementById('itemModalTitle');
+
+      if (item) {
+        modalTitle.textContent = '✏️ 編輯學習網頁';
+        document.getElementById('editItemId').value = item.id;
+        document.getElementById('fieldTitle').value = item.title || '';
+        document.getElementById('fieldUrl').value = item.url || '';
+        document.getElementById('fieldSubject').value = item.subject || '';
+        document.getElementById('fieldTag').value = item.tag || '';
+        document.getElementById('fieldDesc').value = item.desc || '';
+        document.getElementById('fieldIcon').value = item.icon || '📚';
+        selectColorOption(item.color || 'sky');
+      } else {
+        modalTitle.textContent = '➕ 新增學習網頁';
+        document.getElementById('itemForm').reset();
+        document.getElementById('editItemId').value = '';
+        document.getElementById('fieldIcon').value = '🎯';
+        selectColorOption('sky');
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeItemModal() {
+      document.getElementById('itemModal').classList.add('hidden');
+    }
+
+    // ==================== 自訂確認彈窗 ====================
+    let pendingConfirmCallback = null;
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      pendingConfirmCallback = onConfirm;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      pendingConfirmCallback = null;
+    }
+
+    // ==================== 複製同步程式碼到剪貼簿 ====================
+    function copySyncCodeToClipboard() {
+      const formattedItems = JSON.stringify(state.items, null, 2);
+      const codeSnippet = `const DEFAULT_ITEMS = ${formattedItems};`;
+
+      // 使用隱藏 textarea 與 execCommand('copy') 確保在各種內嵌環境與行動裝置皆可複製
+      const textarea = document.createElement('textarea');
+      textarea.value = codeSnippet;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+
+      try {
+        const success = document.execCommand('copy');
+        if (success) {
+          showToast('📋 已複製最新清單程式碼！可貼回原始檔同步');
+        } else {
+          showToast('⚠️ 複製失敗，請手動選取複製');
+        }
+      } catch (err) {
+        showToast('⚠️ 複製發生錯誤');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // ==================== HTML 安全轉義輔助函式 ====================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ==================== 事件監聽器初始化 ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadItems();
+      initFormPickers();
+      renderSubjectTabs();
+      renderCards();
+
+      // 搜尋輸入框
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderCards();
+      });
+
+      // 清除篩選按鈕
+      document.getElementById('clearFilterBtn').addEventListener('click', () => {
+        state.selectedSubject = 'ALL';
+        state.searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        renderSubjectTabs();
+        renderCards();
+      });
+
+      // 家長管理切換按鈕
+      document.getElementById('adminToggleBtn').addEventListener('click', () => {
+        if (state.isAdmin) {
+          setAdminMode(false);
+        } else {
+          generateMathChallenge();
+          document.getElementById('authInput').value = '';
+          document.getElementById('authError').classList.add('hidden');
+          document.getElementById('authModal').classList.remove('hidden');
+          setTimeout(() => document.getElementById('authInput').focus(), 100);
+        }
+      });
+
+      // 驗證表單送出
+      document.getElementById('authForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = Number(document.getElementById('authInput').value.trim());
+        if (val === state.mathAnswer || val === 1234) {
+          document.getElementById('authModal').classList.add('hidden');
+          setAdminMode(true);
+        } else {
+          document.getElementById('authError').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('cancelAuthBtn').addEventListener('click', () => {
+        document.getElementById('authModal').classList.add('hidden');
+      });
+
+      // 管理工具列按鈕
+      document.getElementById('openAddModalBtn').addEventListener('click', () => openItemModal(null));
+      document.getElementById('copyCodeBtn').addEventListener('click', copySyncCodeToClipboard);
+      document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+        openConfirmModal(
+          '還原預設清單',
+          '確定要還原回最初設定的 5 個學習網頁嗎？目前在本機新增或修改的項目將會被覆蓋。',
+          () => {
+            state.items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+            saveItems();
+            renderSubjectTabs();
+            renderCards();
+            showToast('🔄 已還原為預設學習清單');
+          }
+        );
+      });
+
+      // 新增/編輯表單儲存
+      document.getElementById('itemForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editItemId').value;
+        const rawUrl = document.getElementById('fieldUrl').value.trim();
+
+        const itemData = {
+          id: editId || `item-${Date.now()}`,
+          title: document.getElementById('fieldTitle').value.trim(),
+          url: rawUrl,
+          subject: document.getElementById('fieldSubject').value.trim() || '綜合',
+          tag: document.getElementById('fieldTag').value.trim(),
+          desc: document.getElementById('fieldDesc').value.trim(),
+          icon: document.getElementById('fieldIcon').value.trim() || '📚',
+          color: document.getElementById('fieldColor').value || 'sky'
+        };
+
+        if (editId) {
+          const idx = state.items.findIndex((x) => x.id === editId);
+          if (idx !== -1) {
+            state.items[idx] = itemData;
+          }
+          showToast(`✅ 已更新「${itemData.title}」`);
+        } else {
+          state.items.unshift(itemData);
+          showToast(`🎉 已新增「${itemData.title}」`);
+        }
+
+        saveItems();
+        renderSubjectTabs();
+        renderCards();
+        closeItemModal();
+      });
+
+      document.getElementById('closeItemModalBtn').addEventListener('click', closeItemModal);
+      document.getElementById('cancelItemBtn').addEventListener('click', closeItemModal);
+
+      // 確認視窗按鈕
+      document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirmModal);
+      document.getElementById('confirmOkBtn').addEventListener('click', () => {
+        if (typeof pendingConfirmCallback === 'function') {
+          pendingConfirmCallback();
+        }
+        closeConfirmModal();
+      });
+    });
+  </script>
+</body>
+</html>
