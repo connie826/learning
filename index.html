@@ -161,6 +161,18 @@
     }
     .admin-panel.open { display: block; }
     .admin-panel h2 { margin: 0 0 12px; font-size: 1.15rem; color: #1d4ed8; }
+    .edit-banner {
+      display: none;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e40af;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .edit-banner.active { display: block; }
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -175,6 +187,11 @@
       border-radius: 12px;
       font-size: 0.95rem;
     }
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .btn {
       border: none;
@@ -185,8 +202,10 @@
       cursor: pointer;
     }
     .btn-primary { background: var(--primary); color: #fff; }
+    .btn-amber { background: #f59e0b; color: #fff; }
     .btn-green { background: #10b981; color: #fff; }
     .btn-gray { background: #e2e8f0; color: #334155; }
+    .btn-edit { background: #dbeafe; color: #1d4ed8; padding: 6px 10px; font-size: 0.82rem; }
     .btn-red { background: #fee2e2; color: #b91c1c; padding: 6px 10px; font-size: 0.82rem; }
     .manage-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
     .manage-item {
@@ -197,8 +216,34 @@
       padding: 10px 12px;
       background: #f8fafc;
       border-radius: 12px;
-      border: 1px solid #e2e8f0;
+      border: 1.5px solid #e2e8f0;
       font-size: 0.92rem;
+      flex-wrap: wrap;
+    }
+    .manage-item.editing {
+      background: #eff6ff;
+      border-color: #3b82f6;
+    }
+    .manage-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+    .manage-item-url {
+      font-size: 0.76rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 260px;
+    }
+    .manage-actions {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      flex-shrink: 0;
     }
     .empty { text-align: center; color: var(--muted); padding: 36px 12px; }
   </style>
@@ -214,7 +259,8 @@
 
   <div class="container">
     <div id="adminPanel" class="admin-panel">
-      <h2>⚙️ 家長管理模式（新增 / 刪除網頁）</h2>
+      <h2>⚙️ 家長管理模式（新增 / 修改 / 刪除網頁）</h2>
+      <div id="editBanner" class="edit-banner"></div>
       <div class="form-row">
         <input id="inTitle" type="text" placeholder="網頁名稱（例如：自然第三單元）" />
         <input id="inSubject" type="text" placeholder="科目分類（例如：自然、國語、英文）" />
@@ -224,7 +270,8 @@
         <input id="inIcon" type="text" placeholder="圖示 Emoji（選填，例如：🔬）" />
       </div>
       <div class="btn-row">
-        <button class="btn btn-primary" onclick="addItem()">＋ 新增學習卡片</button>
+        <button id="submitBtn" class="btn btn-primary" onclick="saveForm()">＋ 新增學習卡片</button>
+        <button id="cancelEditBtn" class="btn btn-gray" style="display:none;" onclick="cancelEdit()">取消編輯</button>
         <button class="btn btn-green" onclick="copySyncCode()">📋 複製同步清單程式碼</button>
         <button class="btn btn-gray" onclick="resetDefault()">↺ 還原預設</button>
       </div>
@@ -248,6 +295,16 @@
     let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || [...DEFAULT_ITEMS];
     let currentSubject = "全部";
     let adminUnlocked = false;
+    let editingIndex = -1;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     function saveItems() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
@@ -257,6 +314,7 @@
     function toggleAdmin() {
       const panel = document.getElementById("adminPanel");
       if (panel.classList.contains("open")) {
+        cancelEdit();
         panel.classList.remove("open");
         return;
       }
@@ -272,26 +330,81 @@
       renderManageList();
     }
 
-    function addItem() {
-      const title = document.getElementById("inTitle").value.trim();
-      const subject = document.getElementById("inSubject").value.trim() || "其他";
-      const url = document.getElementById("inUrl").value.trim();
-      const icon = document.getElementById("inIcon").value.trim() || "📘";
-      if (!title || !url) {
-        alert("請輸入「網頁名稱」與「學習網址」！");
-        return;
-      }
-      items.push({ title, subject, url, icon });
+    function clearInputs() {
       document.getElementById("inTitle").value = "";
       document.getElementById("inSubject").value = "";
       document.getElementById("inUrl").value = "";
       document.getElementById("inIcon").value = "";
-      saveItems();
+    }
+
+    function startEdit(idx) {
+      editingIndex = idx;
+      const item = items[idx];
+      document.getElementById("inTitle").value = item.title;
+      document.getElementById("inSubject").value = item.subject;
+      document.getElementById("inUrl").value = item.url;
+      document.getElementById("inIcon").value = item.icon;
+
+      const banner = document.getElementById("editBanner");
+      banner.textContent = "✏️ 正在編輯：「" + item.title + "」（修改下方欄位後按儲存即可）";
+      banner.classList.add("active");
+
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.textContent = "💾 儲存修改";
+      submitBtn.className = "btn btn-amber";
+
+      document.getElementById("cancelEditBtn").style.display = "inline-block";
       renderManageList();
+
+      document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function cancelEdit() {
+      editingIndex = -1;
+      clearInputs();
+
+      const banner = document.getElementById("editBanner");
+      banner.textContent = "";
+      banner.classList.remove("active");
+
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.textContent = "＋ 新增學習卡片";
+      submitBtn.className = "btn btn-primary";
+
+      document.getElementById("cancelEditBtn").style.display = "none";
+      renderManageList();
+    }
+
+    function saveForm() {
+      const title = document.getElementById("inTitle").value.trim();
+      const subject = document.getElementById("inSubject").value.trim() || "其他";
+      const url = document.getElementById("inUrl").value.trim();
+      const icon = document.getElementById("inIcon").value.trim() || "📘";
+
+      if (!title || !url) {
+        alert("請輸入「網頁名稱」與「學習網址」！");
+        return;
+      }
+
+      if (editingIndex >= 0 && editingIndex < items.length) {
+        items[editingIndex] = { title, subject, url, icon };
+        saveItems();
+        cancelEdit();
+      } else {
+        items.push({ title, subject, url, icon });
+        clearInputs();
+        saveItems();
+        renderManageList();
+      }
     }
 
     function removeItem(idx) {
       if (!confirm("確定要刪除「" + items[idx].title + "」嗎？")) return;
+      if (editingIndex === idx) {
+        cancelEdit();
+      } else if (editingIndex > idx) {
+        editingIndex--;
+      }
       items.splice(idx, 1);
       saveItems();
       renderManageList();
@@ -303,6 +416,10 @@
       const temp = items[idx];
       items[idx] = items[target];
       items[target] = temp;
+
+      if (editingIndex === idx) editingIndex = target;
+      else if (editingIndex === target) editingIndex = idx;
+
       saveItems();
       renderManageList();
     }
@@ -311,6 +428,7 @@
       if (!confirm("確定要清除本機修改，還原成預設清單嗎？")) return;
       localStorage.removeItem(STORAGE_KEY);
       items = [...DEFAULT_ITEMS];
+      cancelEdit();
       render();
       renderManageList();
     }
@@ -327,11 +445,15 @@
     function renderManageList() {
       const list = document.getElementById("manageList");
       list.innerHTML = items.map((it, i) => `
-        <div class="manage-item">
-          <span>${it.icon} <strong>[${it.subject}]</strong> ${it.title}</span>
-          <div style="display:flex;gap:4px;">
-            <button class="btn btn-gray" style="padding:4px 8px;" onclick="moveItem(${i},-1)">↑</button>
-            <button class="btn btn-gray" style="padding:4px 8px;" onclick="moveItem(${i},1)">↓</button>
+        <div class="manage-item ${i === editingIndex ? "editing" : ""}">
+          <div class="manage-item-info">
+            <span>${escapeHtml(it.icon)} <strong>[${escapeHtml(it.subject)}]</strong> ${escapeHtml(it.title)}</span>
+            <span class="manage-item-url">${escapeHtml(it.url)}</span>
+          </div>
+          <div class="manage-actions">
+            <button class="btn btn-edit" onclick="startEdit(${i})">編輯</button>
+            <button class="btn btn-gray" style="padding:5px 8px;" onclick="moveItem(${i},-1)">↑</button>
+            <button class="btn btn-gray" style="padding:5px 8px;" onclick="moveItem(${i},1)">↓</button>
             <button class="btn btn-red" onclick="removeItem(${i})">刪除</button>
           </div>
         </div>
@@ -343,7 +465,7 @@
       if (!subjects.includes(currentSubject)) currentSubject = "全部";
 
       document.getElementById("tabs").innerHTML = subjects.map(sub => `
-        <button class="tab ${sub === currentSubject ? "active" : ""}" onclick="selectSubject('${sub}')">${sub}</button>
+        <button class="tab ${sub === currentSubject ? "active" : ""}" onclick="selectSubject('${escapeHtml(sub)}')">${escapeHtml(sub)}</button>
       `).join("");
 
       const filtered = currentSubject === "全部" ? items : items.filter(i => i.subject === currentSubject);
@@ -355,11 +477,11 @@
       }
 
       grid.innerHTML = filtered.map(it => `
-        <a class="card" href="${it.url}" target="_blank" rel="noopener">
-          <div class="icon-box">${it.icon}</div>
+        <a class="card" href="${escapeHtml(it.url)}" target="_blank" rel="noopener">
+          <div class="icon-box">${escapeHtml(it.icon)}</div>
           <div class="card-info">
-            <span class="badge">${it.subject}</span>
-            <h3 class="card-title">${it.title}</h3>
+            <span class="badge">${escapeHtml(it.subject)}</span>
+            <h3 class="card-title">${escapeHtml(it.title)}</h3>
           </div>
           <div class="arrow">›</div>
         </a>
