@@ -61,7 +61,7 @@
     }
     .admin-btn:active { transform: scale(0.96); }
 
-    /* 對象分段切換器（清爽白底設計，不與科目搶色） */
+    /* 對象分段切換器 */
     .target-switcher {
       margin-top: 14px;
       background: rgba(15, 23, 42, 0.22);
@@ -99,7 +99,214 @@
       padding: 14px 16px 0;
     }
 
-    /* 科目快速篩選列（顏色專屬科目） */
+    /* 打卡集星牆樣式 */
+    .checkin-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #fcd34d;
+      border-radius: 22px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.12);
+    }
+    .checkin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .checkin-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #92400e;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .checkin-stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: #ffffff;
+      border: 1.5px solid #fde68a;
+      color: #92400e;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+    .reward-bar-wrap {
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .reward-text-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #78350f;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .progress-track {
+      height: 10px;
+      background: #fde68a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b 0%, #ea580c 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .week-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .day-cell {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1.5px solid #fde68a;
+      border-radius: 14px;
+      padding: 7px 4px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .day-cell.today {
+      border-color: #f59e0b;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.22);
+    }
+    .day-cell.stamped {
+      background: #fef08a;
+      border-color: #eab308;
+    }
+    .day-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #92400e;
+    }
+    .day-stamp {
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+    .checkin-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .practice-hint {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #92400e;
+    }
+    .stamp-btn {
+      flex: 1;
+      min-width: 200px;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 1.02rem;
+      font-weight: 900;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
+      transition: transform 0.15s;
+    }
+    .stamp-btn:active { transform: scale(0.97); }
+    .stamp-btn.done {
+      background: #10b981;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.24);
+    }
+
+    /* 全部畫面時的雙寶並排打卡卡片 */
+    .dual-checkin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .mini-checkin-card {
+      background: #ffffff;
+      border: 1.5px solid #fde68a;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mini-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .mini-name {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #1e293b;
+    }
+    .mini-sub {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #92400e;
+    }
+    .mini-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: #f59e0b;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .mini-btn.done {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    /* 慶祝提示浮動條 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.28);
+      z-index: 999;
+      opacity: 0;
+      transition: all 0.28s ease;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* 科目快速篩選列 */
     .subject-bar {
       display: flex;
       gap: 8px;
@@ -237,6 +444,28 @@
     }
     .admin-panel.open { display: block; }
     .admin-panel h2 { margin: 0 0 12px; font-size: 1.15rem; color: #1d4ed8; }
+    .admin-subbox {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .admin-subbox h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: #92400e;
+    }
+    .reward-manage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-top: 1px solid #fde68a;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -355,7 +584,21 @@
 
   <div class="container">
     <div id="adminPanel" class="admin-panel">
-      <h2>⚙️ 家長管理模式（新增 / 修改 / 刪除網頁）</h2>
+      <h2>⚙️ 家長管理模式</h2>
+
+      <div class="admin-subbox">
+        <h3>⭐ 打卡集星與小獎勵設定</h3>
+        <div class="form-row">
+          <input id="inRewardGoal" type="number" min="1" max="100" placeholder="集滿幾顆星可兌換（預設 10）" />
+          <input id="inRewardText" type="text" placeholder="獎勵內容（例如：換小點心或看電影一次）" />
+        </div>
+        <div class="btn-row" style="margin-bottom:10px;">
+          <button class="btn btn-amber" onclick="saveRewardConfig()">💾 儲存獎勵目標</button>
+        </div>
+        <div id="rewardKidsList"></div>
+      </div>
+
+      <h3 style="margin:0 0 10px;font-size:1rem;color:#1e293b;">📚 新增 / 修改學習網頁</h3>
       <div class="form-row">
         <input id="inTitle" type="text" placeholder="網頁名稱（例如：自然第三單元）" />
         <input id="inSubject" type="text" placeholder="科目分類（例如：自然、國語、英文）" />
@@ -382,9 +625,12 @@
       <div id="manageList" class="manage-list"></div>
     </div>
 
+    <div id="checkinArea"></div>
     <div id="subjectBar" class="subject-bar"></div>
     <div id="sectionsContainer"></div>
   </div>
+
+  <div id="toast" class="toast"></div>
 
   <script>
     const DEFAULT_ITEMS = [
@@ -395,16 +641,15 @@
       { title: "英文單字 1200", subject: "英文", target: "姊姊", url: "https://share.gemini.google/AqjY5lHuO1NO", icon: "🎯" }
     ];
 
-    // 顏色只專屬「科目」，建立清晰視覺記憶
     const PALETTES = [
-      { main: "#059669", dark: "#065f46", light: "#d1fae5", soft: "#ecfdf5", icon: "🌿" }, // 0: 翠綠（自然）
-      { main: "#ea580c", dark: "#9a3412", light: "#ffedd5", soft: "#fff7ed", icon: "📖" }, // 1: 暖橘（國語）
-      { main: "#2563eb", dark: "#1e40af", light: "#dbeafe", soft: "#eff6ff", icon: "🔤" }, // 2: 寶藍（英文）
-      { main: "#7c3aed", dark: "#5b21b6", light: "#ede9fe", soft: "#f5f3ff", icon: "🎯" }, // 3: 紫羅蘭（教育部英文單字）
-      { main: "#db2777", dark: "#9d174d", light: "#fce7f3", soft: "#fdf2f8", icon: "🎨" }, // 4: 玫瑰粉
-      { main: "#0d9488", dark: "#115e59", light: "#ccfbf1", soft: "#f0fdfa", icon: "🌏" }, // 5: 青綠色（社會）
-      { main: "#d97706", dark: "#92400e", light: "#fef3c7", soft: "#fffbeb", icon: "🔢" }, // 6: 琥珀黃（數學）
-      { main: "#4f46e5", dark: "#3730a3", light: "#e0e7ff", soft: "#eef2ff", icon: "📘" }  // 7: 靛藍色
+      { main: "#059669", dark: "#065f46", light: "#d1fae5", soft: "#ecfdf5", icon: "🌿" },
+      { main: "#ea580c", dark: "#9a3412", light: "#ffedd5", soft: "#fff7ed", icon: "📖" },
+      { main: "#2563eb", dark: "#1e40af", light: "#dbeafe", soft: "#eff6ff", icon: "🔤" },
+      { main: "#7c3aed", dark: "#5b21b6", light: "#ede9fe", soft: "#f5f3ff", icon: "🎯" },
+      { main: "#db2777", dark: "#9d174d", light: "#fce7f3", soft: "#fdf2f8", icon: "🎨" },
+      { main: "#0d9488", dark: "#115e59", light: "#ccfbf1", soft: "#f0fdfa", icon: "🌏" },
+      { main: "#d97706", dark: "#92400e", light: "#fef3c7", soft: "#fffbeb", icon: "🔢" },
+      { main: "#4f46e5", dark: "#3730a3", light: "#e0e7ff", soft: "#eef2ff", icon: "📘" }
     ];
 
     const PRESET_COLOR_INDEX = {
@@ -425,11 +670,22 @@
     const SHARED_TARGETS = new Set(["都能玩", "共用", "共同", "全部"]);
 
     const STORAGE_KEY = "kids_learning_hub_v1";
+    const CHECKIN_KEY = "kids_learning_checkin_v1";
+
     let rawSaved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
     let items = (rawSaved || DEFAULT_ITEMS).map(it => ({
       ...it,
       target: (it.target && it.target.trim()) ? it.target.trim() : "都能玩"
     }));
+
+    let checkinData = JSON.parse(localStorage.getItem(CHECKIN_KEY) || "null") || {
+      rewardGoal: 10,
+      rewardText: "兌換小點心或自由時間 🎁",
+      profiles: {
+        "姊姊": { dates: [], bonusStars: 0, spentStars: 0, practiceLog: {} },
+        "弟弟": { dates: [], bonusStars: 0, spentStars: 0, practiceLog: {} }
+      }
+    };
 
     let currentTarget = "全部";
     let currentSubject = "全部科目";
@@ -437,6 +693,291 @@
     let editingIndex = -1;
     let targetListCache = [];
     let subjectListCache = [];
+    let kidNamesCache = [];
+    let toastTimer = null;
+
+    function getLocalDateStr(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function getCurrentWeekDays() {
+      const now = new Date();
+      const dayOfWeek = now.getDay();
+      const diffToMon = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMon);
+      const labels = ["一", "二", "三", "四", "五", "六", "日"];
+      const list = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+        list.push({ label: labels[i], dateStr: getLocalDateStr(d) });
+      }
+      return list;
+    }
+
+    function getKidNames() {
+      const fromItems = [...new Set(items.map(i => i.target))].filter(t => !SHARED_TARGETS.has(t));
+      const base = fromItems.length > 0 ? fromItems : ["姊姊", "弟弟"];
+      base.forEach(name => {
+        if (!checkinData.profiles[name]) {
+          checkinData.profiles[name] = { dates: [], bonusStars: 0, spentStars: 0, practiceLog: {} };
+        }
+      });
+      return base;
+    }
+
+    function saveCheckinData() {
+      localStorage.setItem(CHECKIN_KEY, JSON.stringify(checkinData));
+    }
+
+    function playStampSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.14, ctx.currentTime + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.08 + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.08);
+          osc.stop(ctx.currentTime + idx * 0.08 + 0.3);
+        });
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function calcStreak(dates) {
+      const set = new Set(dates);
+      const today = new Date();
+      let cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      if (!set.has(getLocalDateStr(cursor))) {
+        cursor.setDate(cursor.getDate() - 1);
+        if (!set.has(getLocalDateStr(cursor))) return 0;
+      }
+      let streak = 0;
+      while (set.has(getLocalDateStr(cursor))) {
+        streak++;
+        cursor.setDate(cursor.getDate() - 1);
+      }
+      return streak;
+    }
+
+    function getAvailableStars(profile) {
+      const total = (profile.dates ? profile.dates.length : 0) + (profile.bonusStars || 0) - (profile.spentStars || 0);
+      return Math.max(0, total);
+    }
+
+    function doCheckInByKidIndex(idx) {
+      const kid = kidNamesCache[idx];
+      if (!kid) return;
+      const profile = checkinData.profiles[kid];
+      const todayStr = getLocalDateStr();
+
+      if (profile.dates.includes(todayStr)) {
+        showToast(`${getTargetIcon(kid)} ${kid}今天已經蓋過章囉！明天再來集星 ✨`);
+        return;
+      }
+
+      profile.dates.push(todayStr);
+      const streak = calcStreak(profile.dates);
+      let bonusMsg = "";
+      if (streak > 0 && streak % 7 === 0) {
+        profile.bonusStars = (profile.bonusStars || 0) + 2;
+        bonusMsg = "（連續 7 天額外加贈 2 顆星 🎉）";
+      }
+
+      saveCheckinData();
+      playStampSound();
+      showToast(`🌟 打卡成功！${kid}獲得 1 顆星星！${bonusMsg}`);
+      render();
+      if (document.getElementById("adminPanel").classList.contains("open")) {
+        renderRewardKidsList();
+      }
+    }
+
+    function recordPracticeClick(itemTarget) {
+      const todayStr = getLocalDateStr();
+      const kids = getKidNames();
+      if (!SHARED_TARGETS.has(itemTarget) && checkinData.profiles[itemTarget]) {
+        const log = checkinData.profiles[itemTarget].practiceLog || {};
+        log[todayStr] = (log[todayStr] || 0) + 1;
+        checkinData.profiles[itemTarget].practiceLog = log;
+      } else if (!SHARED_TARGETS.has(currentTarget) && checkinData.profiles[currentTarget]) {
+        const log = checkinData.profiles[currentTarget].practiceLog || {};
+        log[todayStr] = (log[todayStr] || 0) + 1;
+        checkinData.profiles[currentTarget].practiceLog = log;
+      } else {
+        kids.forEach(k => {
+          const log = checkinData.profiles[k].practiceLog || {};
+          log[todayStr] = (log[todayStr] || 0) + 1;
+          checkinData.profiles[k].practiceLog = log;
+        });
+      }
+      saveCheckinData();
+      setTimeout(() => renderCheckinArea(), 300);
+    }
+
+    function saveRewardConfig() {
+      const goal = parseInt(document.getElementById("inRewardGoal").value, 10);
+      const text = document.getElementById("inRewardText").value.trim();
+      if (goal && goal > 0) checkinData.rewardGoal = goal;
+      if (text) checkinData.rewardText = text;
+      saveCheckinData();
+      render();
+      showToast("✅ 已更新集星獎勵目標！");
+    }
+
+    function redeemStarsByKidIndex(idx) {
+      const kid = kidNamesCache[idx];
+      if (!kid) return;
+      const profile = checkinData.profiles[kid];
+      const avail = getAvailableStars(profile);
+      const goal = checkinData.rewardGoal || 10;
+      if (avail < goal) {
+        alert(`${kid}目前只有 ${avail} 顆星，還差 ${goal - avail} 顆星才能兌換喔！`);
+        return;
+      }
+      if (!confirm(`確定要幫「${kid}」扣除 ${goal} 顆星兌換獎勵嗎？`)) return;
+      profile.spentStars = (profile.spentStars || 0) + goal;
+      saveCheckinData();
+      render();
+      renderRewardKidsList();
+      showToast(`🎁 ${kid}已成功兌換獎勵！`);
+    }
+
+    function renderRewardKidsList() {
+      kidNamesCache = getKidNames();
+      const goal = checkinData.rewardGoal || 10;
+      document.getElementById("inRewardGoal").value = goal;
+      document.getElementById("inRewardText").value = checkinData.rewardText || "";
+
+      document.getElementById("rewardKidsList").innerHTML = kidNamesCache.map((kid, idx) => {
+        const prof = checkinData.profiles[kid];
+        const stars = getAvailableStars(prof);
+        const streak = calcStreak(prof.dates);
+        return `
+          <div class="reward-manage-row">
+            <span><strong>${getTargetIcon(kid)} ${escapeHtml(kid)}</strong>：目前 <strong>⭐ ${stars} 顆星</strong>（連續 ${streak} 天）</span>
+            <button class="btn btn-green" style="padding:6px 12px;font-size:0.84rem;" onclick="redeemStarsByKidIndex(${idx})">🎁 扣除 ${goal} 星兌換獎勵</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCheckinArea() {
+      kidNamesCache = getKidNames();
+      const todayStr = getLocalDateStr();
+      const weekDays = getCurrentWeekDays();
+      const goal = checkinData.rewardGoal || 10;
+      const rewardText = checkinData.rewardText || "兌換小獎勵 🎁";
+      const area = document.getElementById("checkinArea");
+
+      // 若目前選「全部」或「都能玩」，顯示雙寶今日打卡總覽卡
+      if (currentTarget === "全部" || SHARED_TARGETS.has(currentTarget)) {
+        const cards = kidNamesCache.map((kid, idx) => {
+          const prof = checkinData.profiles[kid];
+          const stampedToday = prof.dates.includes(todayStr);
+          const stars = getAvailableStars(prof);
+          const streak = calcStreak(prof.dates);
+          return `
+            <div class="mini-checkin-card">
+              <div class="mini-info">
+                <div class="mini-name">${getTargetIcon(kid)} ${escapeHtml(kid)}</div>
+                <div class="mini-sub">⭐ ${stars} / ${goal} 顆星 · 🔥 連續 ${streak} 天</div>
+              </div>
+              <button class="mini-btn ${stampedToday ? "done" : ""}" onclick="doCheckInByKidIndex(${idx})">
+                ${stampedToday ? "✅ 今日已打卡" : "✨ 今日打卡"}
+              </button>
+            </div>
+          `;
+        }).join("");
+
+        area.innerHTML = `
+          <div class="checkin-box">
+            <div class="checkin-header">
+              <div class="checkin-title">🏆 每日練習打卡牆</div>
+              <span class="stat-pill">🎯 目標：集滿 ${goal} 顆星${escapeHtml(rewardText)}</span>
+            </div>
+            <div class="dual-checkin-grid">${cards}</div>
+          </div>
+        `;
+        return;
+      }
+
+      // 選中特定孩子（例如 姊姊 或 弟弟）時，顯示該孩子的完整七天印章牆
+      const kidIdx = kidNamesCache.indexOf(currentTarget);
+      if (kidIdx === -1) {
+        area.innerHTML = "";
+        return;
+      }
+      const kid = kidNamesCache[kidIdx];
+      const prof = checkinData.profiles[kid];
+      const stampedToday = prof.dates.includes(todayStr);
+      const stars = getAvailableStars(prof);
+      const streak = calcStreak(prof.dates);
+      const todayPracticeCount = (prof.practiceLog && prof.practiceLog[todayStr]) || 0;
+      const pct = Math.min(100, Math.round((stars / goal) * 100));
+      const dateSet = new Set(prof.dates);
+
+      const weekHtml = weekDays.map(d => {
+        const isStamped = dateSet.has(d.dateStr);
+        const isToday = d.dateStr === todayStr;
+        return `
+          <div class="day-cell ${isStamped ? "stamped" : ""} ${isToday ? "today" : ""}">
+            <span class="day-label">週${d.label}</span>
+            <span class="day-stamp">${isStamped ? "🌟" : (isToday ? "📍" : "⚪")}</span>
+          </div>
+        `;
+      }).join("");
+
+      area.innerHTML = `
+        <div class="checkin-box">
+          <div class="checkin-header">
+            <div class="checkin-title">${getTargetIcon(kid)} ${escapeHtml(kid)}的打卡集星牆</div>
+            <div class="checkin-stats">
+              <span class="stat-pill">🔥 連續 ${streak} 天</span>
+              <span class="stat-pill">⭐ 可用 ${stars} 顆星</span>
+            </div>
+          </div>
+
+          <div class="reward-bar-wrap">
+            <div class="reward-text-row">
+              <span>🎁 ${escapeHtml(rewardText)}</span>
+              <span>${stars} / ${goal} 顆星</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>
+
+          <div class="week-row">${weekHtml}</div>
+
+          <div class="checkin-action-row">
+            <span class="practice-hint">
+              ${todayPracticeCount > 0 ? `👏 今天已開啟 ${todayPracticeCount} 次練習！` : "💡 先點下方卡片練習，再來蓋章集星喔！"}
+            </span>
+            <button class="stamp-btn ${stampedToday ? "done" : ""}" onclick="doCheckInByKidIndex(${kidIdx})">
+              ${stampedToday ? "🎉 今日已完成打卡（獲得 ⭐+1）" : "✨ 完成今日練習・點我打卡蓋章！"}
+            </button>
+          </div>
+        </div>
+      `;
+    }
 
     function getTargetIcon(target) {
       return TARGET_ICONS[target] || "🧒";
@@ -511,6 +1052,7 @@
         adminUnlocked = true;
       }
       panel.classList.add("open");
+      renderRewardKidsList();
       renderManageList();
     }
 
@@ -533,6 +1075,7 @@
       document.getElementById("inUrl").value = "";
       document.getElementById("inIcon").value = "";
       saveItems();
+      renderRewardKidsList();
       renderManageList();
     }
 
@@ -561,6 +1104,7 @@
       items[idx] = { title, subject, target, url, icon };
       editingIndex = -1;
       saveItems();
+      renderRewardKidsList();
       renderManageList();
     }
 
@@ -694,7 +1238,10 @@
         `;
       }).join("");
 
-      // 2. 科目快速篩選列
+      // 2. 渲染打卡集星牆
+      renderCheckinArea();
+
+      // 3. 科目快速篩選列
       const allSubjects = [...new Set(items.map(i => i.subject))];
       subjectListCache = ["全部科目", ...allSubjects];
       if (!subjectListCache.includes(currentSubject)) currentSubject = "全部科目";
@@ -719,7 +1266,7 @@
         `;
       }).join("");
 
-      // 3. 依對象與科目過濾資料
+      // 4. 依對象與科目過濾資料
       const filtered = items.filter(it => {
         const matchSubject = currentSubject === "全部科目" || it.subject === currentSubject;
         let matchTarget = true;
@@ -739,13 +1286,13 @@
         return;
       }
 
-      // 4. 依科目自動分區渲染，放大科目標題字體
+      // 5. 依科目自動分區渲染
       const visibleSubjects = [...new Set(filtered.map(i => i.subject))];
       container.innerHTML = visibleSubjects.map(sub => {
         const theme = colorMap[sub] || PALETTES[2];
         const groupItems = filtered.filter(i => i.subject === sub);
         const cardsHtml = groupItems.map(it => `
-          <a class="card" style="border-left-color:${theme.main};" href="${escapeHtml(it.url)}" target="_blank" rel="noopener">
+          <a class="card" style="border-left-color:${theme.main};" href="${escapeHtml(it.url)}" target="_blank" rel="noopener" onclick="recordPracticeClick('${escapeHtml(it.target)}')">
             <div class="icon-box" style="background:${theme.soft};border-color:${theme.light};">${escapeHtml(it.icon)}</div>
             <div class="card-info">
               <h3 class="card-title">${escapeHtml(it.title)}</h3>
