@@ -67,13 +67,23 @@
     .container {
       max-width: 920px;
       margin: 0 auto;
-      padding: 16px 16px 0;
+      padding: 14px 16px 0;
+    }
+    .filter-group {
+      margin-bottom: 6px;
+    }
+    .filter-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 4px 0 4px 4px;
+      letter-spacing: 0.03em;
     }
     .tabs {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 4px 0 12px;
+      padding: 2px 0 8px;
       scrollbar-width: none;
     }
     .tabs::-webkit-scrollbar { display: none; }
@@ -83,14 +93,18 @@
       color: var(--text);
       padding: 9px 16px;
       border-radius: 999px;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       transition: all 0.15s;
+    }
+    .tab.target-tab {
+      padding: 10px 18px;
+      font-size: 1rem;
     }
     .tab-dot {
       width: 10px;
@@ -104,9 +118,9 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
       gap: 14px;
-      margin-top: 6px;
+      margin-top: 8px;
     }
     .card {
       background: var(--card);
@@ -120,7 +134,7 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      min-height: 102px;
+      min-height: 104px;
       transition: transform 0.15s, box-shadow 0.15s;
     }
     .card:active { transform: scale(0.98); }
@@ -136,13 +150,31 @@
       border: 1.5px solid transparent;
     }
     .card-info { flex: 1; min-width: 0; }
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+      align-items: center;
+    }
     .badge {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 6px;
+    }
+    .target-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
     }
     .card-title {
       font-size: 1.15rem;
@@ -160,7 +192,7 @@
       background: #fff;
       border-radius: 20px;
       padding: 18px;
-      margin-top: 14px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
       border: 2px solid #bfdbfe;
     }
@@ -173,6 +205,27 @@
       margin-bottom: 10px;
     }
     @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    .target-input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip-btn:active { background: #dbeafe; border-color: #3b82f6; color: #1d4ed8; }
     input {
       width: 100%;
       padding: 10px 12px;
@@ -256,7 +309,7 @@
       <h1>🚀 快樂學習探索大廳</h1>
       <button class="admin-btn" onclick="toggleAdmin()">⚙️ 家長管理</button>
     </div>
-    <p class="subtitle">點選下方卡片，馬上開始今天的闖關練習！</p>
+    <p class="subtitle">先選對象或科目，點選下方卡片馬上開始闖關！</p>
   </header>
 
   <div class="container">
@@ -267,8 +320,18 @@
         <input id="inSubject" type="text" placeholder="科目分類（例如：自然、國語、英文）" />
       </div>
       <div class="form-row">
-        <input id="inUrl" type="url" placeholder="貼上學習網址（https://...）" />
-        <input id="inIcon" type="text" placeholder="圖示 Emoji（選填，例如：🔬）" />
+        <div class="target-input-wrap">
+          <input id="inTarget" type="text" placeholder="對象分類（例如：姊姊、弟弟、都能玩）" />
+          <div class="quick-chips">
+            <button type="button" class="chip-btn" onclick="setInputVal('inTarget','姊姊')">👧 姊姊</button>
+            <button type="button" class="chip-btn" onclick="setInputVal('inTarget','弟弟')">👦 弟弟</button>
+            <button type="button" class="chip-btn" onclick="setInputVal('inTarget','都能玩')">👨‍👧‍👦 都能玩</button>
+          </div>
+        </div>
+        <div class="target-input-wrap">
+          <input id="inUrl" type="url" placeholder="貼上學習網址（https://...）" />
+          <input id="inIcon" type="text" placeholder="圖示 Emoji（選填，例如：🔬）" />
+        </div>
       </div>
       <div class="btn-row">
         <button class="btn btn-primary" onclick="addItem()">＋ 新增學習卡片</button>
@@ -278,29 +341,37 @@
       <div id="manageList" class="manage-list"></div>
     </div>
 
-    <div id="tabs" class="tabs"></div>
+    <div class="filter-group">
+      <div class="filter-label">👤 誰要玩？</div>
+      <div id="targetTabs" class="tabs"></div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-label">📚 選科目</div>
+      <div id="tabs" class="tabs"></div>
+    </div>
+
     <div id="grid" class="grid"></div>
   </div>
 
   <script>
     const DEFAULT_ITEMS = [
-      { title: "自然互動練習", subject: "自然", url: "https://share.gemini.google/SrE1Xv2R1g8J", icon: "🔬" },
-      { title: "自然精靈學院", subject: "自然", url: "https://jerryyang2.github.io/science-sprite-academy/", icon: "🌿" },
-      { title: "國語互動練習", subject: "國語", url: "https://share.gemini.google/VyecHWVub2on", icon: "📖" },
-      { title: "莊老師英文", subject: "英文", url: "https://share.gemini.google/mC7IeTp5TTR5", icon: "🔤" },
-      { title: "英文單字 1200", subject: "英文", url: "https://share.gemini.google/AqjY5lHuO1NO", icon: "🎯" }
+      { title: "自然互動練習", subject: "自然", target: "都能玩", url: "https://share.gemini.google/SrE1Xv2R1g8J", icon: "🔬" },
+      { title: "自然精靈學院", subject: "自然", target: "都能玩", url: "https://jerryyang2.github.io/science-sprite-academy/", icon: "🌿" },
+      { title: "國語互動練習", subject: "國語", target: "弟弟", url: "https://share.gemini.google/VyecHWVub2on", icon: "📖" },
+      { title: "莊老師英文", subject: "英文", target: "弟弟", url: "https://share.gemini.google/mC7IeTp5TTR5", icon: "🔤" },
+      { title: "英文單字 1200", subject: "英文", target: "姊姊", url: "https://share.gemini.google/AqjY5lHuO1NO", icon: "🎯" }
     ];
 
-    // 科目專屬色系庫（主色、深字色、標籤底色、圖示底色）
     const PALETTES = [
-      { main: "#059669", dark: "#065f46", light: "#d1fae5", soft: "#ecfdf5" }, // 0: 翠綠（自然）
-      { main: "#ea580c", dark: "#9a3412", light: "#ffedd5", soft: "#fff7ed" }, // 1: 暖橘（國語）
-      { main: "#2563eb", dark: "#1e40af", light: "#dbeafe", soft: "#eff6ff" }, // 2: 寶藍（英文）
-      { main: "#7c3aed", dark: "#5b21b6", light: "#ede9fe", soft: "#f5f3ff" }, // 3: 紫羅蘭（教育部英文單字）
-      { main: "#db2777", dark: "#9d174d", light: "#fce7f3", soft: "#fdf2f8" }, // 4: 玫瑰粉
-      { main: "#0d9488", dark: "#115e59", light: "#ccfbf1", soft: "#f0fdfa" }, // 5: 青綠色（社會）
-      { main: "#d97706", dark: "#92400e", light: "#fef3c7", soft: "#fffbeb" }, // 6: 琥珀黃（數學）
-      { main: "#4f46e5", dark: "#3730a3", light: "#e0e7ff", soft: "#eef2ff" }  // 7: 靛藍色
+      { main: "#059669", dark: "#065f46", light: "#d1fae5", soft: "#ecfdf5" }, // 翠綠（自然）
+      { main: "#ea580c", dark: "#9a3412", light: "#ffedd5", soft: "#fff7ed" }, // 暖橘（國語）
+      { main: "#2563eb", dark: "#1e40af", light: "#dbeafe", soft: "#eff6ff" }, // 寶藍（英文）
+      { main: "#7c3aed", dark: "#5b21b6", light: "#ede9fe", soft: "#f5f3ff" }, // 紫羅蘭（教育部英文單字）
+      { main: "#db2777", dark: "#9d174d", light: "#fce7f3", soft: "#fdf2f8" }, // 玫瑰粉
+      { main: "#0d9488", dark: "#115e59", light: "#ccfbf1", soft: "#f0fdfa" }, // 青綠色（社會）
+      { main: "#d97706", dark: "#92400e", light: "#fef3c7", soft: "#fffbeb" }, // 琥珀黃（數學）
+      { main: "#4f46e5", dark: "#3730a3", light: "#e0e7ff", soft: "#eef2ff" }  // 靛藍色
     ];
 
     const PRESET_COLOR_INDEX = {
@@ -312,11 +383,32 @@
       "數學": 6
     };
 
+    const TARGET_THEMES = {
+      "姊姊": { main: "#ec4899", light: "#fce7f3", dark: "#9d174d", icon: "👧" },
+      "弟弟": { main: "#0284c7", light: "#e0f2fe", dark: "#075985", icon: "👦" },
+      "都能玩": { main: "#0d9488", light: "#ccfbf1", dark: "#115e59", icon: "👨‍👧‍👦" }
+    };
+
+    const SHARED_TARGETS = new Set(["都能玩", "共用", "共同", "全部"]);
+
     const STORAGE_KEY = "kids_learning_hub_v1";
-    let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || [...DEFAULT_ITEMS];
+    let rawSaved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    let items = (rawSaved || DEFAULT_ITEMS).map(it => ({
+      ...it,
+      target: (it.target && it.target.trim()) ? it.target.trim() : "都能玩"
+    }));
+
+    let currentTarget = "全部對象";
     let currentSubject = "全部";
     let adminUnlocked = false;
     let editingIndex = -1;
+    let targetListCache = [];
+    let subjectListCache = [];
+
+    function getTargetTheme(target) {
+      if (TARGET_THEMES[target]) return TARGET_THEMES[target];
+      return { main: "#6366f1", light: "#e0e7ff", dark: "#3730a3", icon: "🧒" };
+    }
 
     function buildSubjectColorMap() {
       const uniqueSubjects = [...new Set(items.map(i => i.subject))];
@@ -361,6 +453,11 @@
         .replace(/'/g, "&#39;");
     }
 
+    function setInputVal(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
+    }
+
     function saveItems() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
       render();
@@ -388,6 +485,7 @@
     function addItem() {
       const title = document.getElementById("inTitle").value.trim();
       const subject = document.getElementById("inSubject").value.trim() || "其他";
+      const target = document.getElementById("inTarget").value.trim() || "都能玩";
       const url = document.getElementById("inUrl").value.trim();
       const icon = document.getElementById("inIcon").value.trim() || "📘";
 
@@ -396,9 +494,10 @@
         return;
       }
 
-      items.push({ title, subject, url, icon });
+      items.push({ title, subject, target, url, icon });
       document.getElementById("inTitle").value = "";
       document.getElementById("inSubject").value = "";
+      document.getElementById("inTarget").value = "";
       document.getElementById("inUrl").value = "";
       document.getElementById("inIcon").value = "";
       saveItems();
@@ -418,6 +517,7 @@
     function saveRowEdit(idx) {
       const title = document.getElementById("editTitle").value.trim();
       const subject = document.getElementById("editSubject").value.trim() || "其他";
+      const target = document.getElementById("editTarget").value.trim() || "都能玩";
       const url = document.getElementById("editUrl").value.trim();
       const icon = document.getElementById("editIcon").value.trim() || "📘";
 
@@ -426,7 +526,7 @@
         return;
       }
 
-      items[idx] = { title, subject, url, icon };
+      items[idx] = { title, subject, target, url, icon };
       editingIndex = -1;
       saveItems();
       renderManageList();
@@ -458,7 +558,7 @@
     function resetDefault() {
       if (!confirm("確定要清除本機修改，還原成預設清單嗎？")) return;
       localStorage.removeItem(STORAGE_KEY);
-      items = [...DEFAULT_ITEMS];
+      items = DEFAULT_ITEMS.map(it => ({ ...it }));
       editingIndex = -1;
       render();
       renderManageList();
@@ -478,6 +578,7 @@
       const list = document.getElementById("manageList");
       list.innerHTML = items.map((it, i) => {
         const theme = colorMap[it.subject] || PALETTES[2];
+        const tTheme = getTargetTheme(it.target);
         if (i === editingIndex) {
           return `
             <div class="manage-item editing">
@@ -487,8 +588,18 @@
                 <input id="editSubject" type="text" placeholder="科目分類" />
               </div>
               <div class="form-row">
-                <input id="editUrl" type="url" placeholder="學習網址（https://...）" />
-                <input id="editIcon" type="text" placeholder="圖示 Emoji" />
+                <div class="target-input-wrap">
+                  <input id="editTarget" type="text" placeholder="對象分類（例如：姊姊、弟弟、都能玩）" />
+                  <div class="quick-chips">
+                    <button type="button" class="chip-btn" onclick="setInputVal('editTarget','姊姊')">👧 姊姊</button>
+                    <button type="button" class="chip-btn" onclick="setInputVal('editTarget','弟弟')">👦 弟弟</button>
+                    <button type="button" class="chip-btn" onclick="setInputVal('editTarget','都能玩')">👨‍👧‍👦 都能玩</button>
+                  </div>
+                </div>
+                <div class="target-input-wrap">
+                  <input id="editUrl" type="url" placeholder="學習網址（https://...）" />
+                  <input id="editIcon" type="text" placeholder="圖示 Emoji" />
+                </div>
               </div>
               <div class="btn-row">
                 <button class="btn btn-amber" onclick="saveRowEdit(${i})">💾 儲存修改</button>
@@ -501,6 +612,7 @@
           <div class="manage-item" style="border-left: 4px solid ${theme.main};">
             <div class="manage-item-info">
               <span>${escapeHtml(it.icon)}</span>
+              <span class="manage-badge" style="background:${tTheme.light};color:${tTheme.dark};">${tTheme.icon} ${escapeHtml(it.target)}</span>
               <span class="manage-badge" style="background:${theme.light};color:${theme.dark};">${escapeHtml(it.subject)}</span>
               <strong>${escapeHtml(it.title)}</strong>
             </div>
@@ -517,23 +629,62 @@
       if (editingIndex >= 0 && items[editingIndex]) {
         document.getElementById("editTitle").value = items[editingIndex].title;
         document.getElementById("editSubject").value = items[editingIndex].subject;
+        document.getElementById("editTarget").value = items[editingIndex].target;
         document.getElementById("editUrl").value = items[editingIndex].url;
         document.getElementById("editIcon").value = items[editingIndex].icon;
       }
     }
 
+    function selectTargetByIndex(idx) {
+      currentTarget = targetListCache[idx] || "全部對象";
+      render();
+    }
+
+    function selectSubjectByIndex(idx) {
+      currentSubject = subjectListCache[idx] || "全部";
+      render();
+    }
+
     function render() {
       const colorMap = buildSubjectColorMap();
-      const subjects = ["全部", ...new Set(items.map(i => i.subject))];
-      if (!subjects.includes(currentSubject)) currentSubject = "全部";
 
-      document.getElementById("tabs").innerHTML = subjects.map(sub => {
-        const isActive = sub === currentSubject;
-        if (sub === "全部") {
+      // 建立對象篩選列表（全部對象 -> 各別孩子 -> 都能玩）
+      const rawTargets = [...new Set(items.map(i => i.target))];
+      const specificTargets = rawTargets.filter(t => !SHARED_TARGETS.has(t));
+      const sharedTargets = rawTargets.filter(t => SHARED_TARGETS.has(t));
+      targetListCache = ["全部對象", ...specificTargets, ...sharedTargets];
+      if (!targetListCache.includes(currentTarget)) currentTarget = "全部對象";
+
+      document.getElementById("targetTabs").innerHTML = targetListCache.map((tgt, idx) => {
+        const isActive = tgt === currentTarget;
+        if (tgt === "全部對象") {
           const style = isActive
             ? "background:#1e293b;border-color:#1e293b;color:#fff;"
             : "background:#fff;border-color:#cbd5e1;color:#1e293b;";
-          return `<button class="tab ${isActive ? "active" : ""}" style="${style}" onclick="selectSubject('全部')">全部</button>`;
+          return `<button class="tab target-tab ${isActive ? "active" : ""}" style="${style}" onclick="selectTargetByIndex(${idx})">🏠 全部對象</button>`;
+        }
+        const tTheme = getTargetTheme(tgt);
+        const style = isActive
+          ? `background:${tTheme.main};border-color:${tTheme.main};color:#fff;`
+          : `background:#fff;border-color:${tTheme.light};color:${tTheme.dark};`;
+        return `
+          <button class="tab target-tab ${isActive ? "active" : ""}" style="${style}" onclick="selectTargetByIndex(${idx})">
+            ${tTheme.icon} ${escapeHtml(tgt)}
+          </button>
+        `;
+      }).join("");
+
+      // 建立科目篩選列表
+      subjectListCache = ["全部", ...new Set(items.map(i => i.subject))];
+      if (!subjectListCache.includes(currentSubject)) currentSubject = "全部";
+
+      document.getElementById("tabs").innerHTML = subjectListCache.map((sub, idx) => {
+        const isActive = sub === currentSubject;
+        if (sub === "全部") {
+          const style = isActive
+            ? "background:#334155;border-color:#334155;color:#fff;"
+            : "background:#fff;border-color:#cbd5e1;color:#334155;";
+          return `<button class="tab ${isActive ? "active" : ""}" style="${style}" onclick="selectSubjectByIndex(${idx})">全部科目</button>`;
         }
         const theme = colorMap[sub] || PALETTES[2];
         const style = isActive
@@ -541,38 +692,49 @@
           : `background:#fff;border-color:${theme.light};color:${theme.dark};`;
         const dotColor = isActive ? "#fff" : theme.main;
         return `
-          <button class="tab ${isActive ? "active" : ""}" style="${style}" onclick="selectSubject('${escapeHtml(sub)}')">
+          <button class="tab ${isActive ? "active" : ""}" style="${style}" onclick="selectSubjectByIndex(${idx})">
             <span class="tab-dot" style="background:${dotColor};"></span>${escapeHtml(sub)}
           </button>
         `;
       }).join("");
 
-      const filtered = currentSubject === "全部" ? items : items.filter(i => i.subject === currentSubject);
-      const grid = document.getElementById("grid");
+      // 雙重篩選（對象 + 科目）
+      const filtered = items.filter(it => {
+        const matchSubject = currentSubject === "全部" || it.subject === currentSubject;
+        let matchTarget = true;
+        if (currentTarget !== "全部對象") {
+          if (SHARED_TARGETS.has(currentTarget)) {
+            matchTarget = it.target === currentTarget;
+          } else {
+            matchTarget = it.target === currentTarget || SHARED_TARGETS.has(it.target);
+          }
+        }
+        return matchSubject && matchTarget;
+      });
 
+      const grid = document.getElementById("grid");
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty">目前這個分類還沒有學習網頁喔！</div>`;
+        grid.innerHTML = `<div class="empty">這個對象與科目組合目前還沒有學習網頁喔！</div>`;
         return;
       }
 
       grid.innerHTML = filtered.map(it => {
         const theme = colorMap[it.subject] || PALETTES[2];
+        const tTheme = getTargetTheme(it.target);
         return `
           <a class="card" style="border-left-color:${theme.main};" href="${escapeHtml(it.url)}" target="_blank" rel="noopener">
             <div class="icon-box" style="background:${theme.soft};border-color:${theme.light};">${escapeHtml(it.icon)}</div>
             <div class="card-info">
-              <span class="badge" style="background:${theme.light};color:${theme.dark};">${escapeHtml(it.subject)}</span>
+              <div class="badges-row">
+                <span class="target-badge" style="background:${tTheme.light};color:${tTheme.dark};border-color:${tTheme.light};">${tTheme.icon} ${escapeHtml(it.target)}</span>
+                <span class="badge" style="background:${theme.light};color:${theme.dark};">${escapeHtml(it.subject)}</span>
+              </div>
               <h3 class="card-title">${escapeHtml(it.title)}</h3>
             </div>
             <div class="arrow" style="color:${theme.main};">›</div>
           </a>
         `;
       }).join("");
-    }
-
-    function selectSubject(sub) {
-      currentSubject = sub;
-      render();
     }
 
     render();
