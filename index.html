@@ -81,19 +81,26 @@
       background: #fff;
       border: 2px solid var(--border);
       color: var(--text);
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 999px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       transition: all 0.15s;
     }
+    .tab-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
     .tab.active {
-      background: var(--primary);
-      border-color: var(--primary);
       color: #fff;
-      box-shadow: 0 4px 10px rgba(59, 130, 246, 0.28);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
     }
     .grid {
       display: grid;
@@ -104,18 +111,19 @@
     .card {
       background: var(--card);
       border-radius: 20px;
-      padding: 18px;
+      padding: 18px 18px 18px 16px;
       box-shadow: var(--shadow);
-      border: 2px solid transparent;
+      border: 1.5px solid #e2e8f0;
+      border-left-width: 6px;
       text-decoration: none;
       color: inherit;
       display: flex;
       align-items: center;
       gap: 14px;
       min-height: 102px;
-      transition: transform 0.15s, border-color 0.15s;
+      transition: transform 0.15s, box-shadow 0.15s;
     }
-    .card:active { transform: scale(0.98); border-color: var(--primary); }
+    .card:active { transform: scale(0.98); }
     .icon-box {
       width: 60px;
       height: 60px;
@@ -125,17 +133,15 @@
       justify-content: center;
       font-size: 2rem;
       flex-shrink: 0;
-      background: #eff6ff;
+      border: 1.5px solid transparent;
     }
     .card-info { flex: 1; min-width: 0; }
     .badge {
       display: inline-block;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 800;
       padding: 3px 10px;
       border-radius: 999px;
-      background: #e0f2fe;
-      color: #0369a1;
       margin-bottom: 6px;
     }
     .card-title {
@@ -146,8 +152,7 @@
       word-break: break-word;
     }
     .arrow {
-      font-size: 1.3rem;
-      color: #94a3b8;
+      font-size: 1.35rem;
       font-weight: bold;
     }
     .admin-panel {
@@ -161,18 +166,6 @@
     }
     .admin-panel.open { display: block; }
     .admin-panel h2 { margin: 0 0 12px; font-size: 1.15rem; color: #1d4ed8; }
-    .edit-banner {
-      display: none;
-      background: #eff6ff;
-      border: 1px solid #93c5fd;
-      color: #1e40af;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .edit-banner.active { display: block; }
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -186,6 +179,7 @@
       border: 1.5px solid #cbd5e1;
       border-radius: 12px;
       font-size: 0.95rem;
+      background: #fff;
     }
     input:focus {
       outline: none;
@@ -202,11 +196,11 @@
       cursor: pointer;
     }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-amber { background: #f59e0b; color: #fff; }
+    .btn-amber { background: #f59e0b; color: #fff; padding: 8px 14px; font-size: 0.88rem; }
     .btn-green { background: #10b981; color: #fff; }
     .btn-gray { background: #e2e8f0; color: #334155; }
-    .btn-edit { background: #dbeafe; color: #1d4ed8; padding: 6px 10px; font-size: 0.82rem; }
-    .btn-red { background: #fee2e2; color: #b91c1c; padding: 6px 10px; font-size: 0.82rem; }
+    .btn-edit { background: #dbeafe; color: #1d4ed8; padding: 6px 10px; font-size: 0.84rem; }
+    .btn-red { background: #fee2e2; color: #b91c1c; padding: 6px 10px; font-size: 0.84rem; }
     .manage-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
     .manage-item {
       display: flex;
@@ -217,31 +211,39 @@
       background: #f8fafc;
       border-radius: 12px;
       border: 1.5px solid #e2e8f0;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       flex-wrap: wrap;
     }
     .manage-item.editing {
+      display: block;
       background: #eff6ff;
       border-color: #3b82f6;
+      padding: 14px;
+    }
+    .edit-row-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      margin-bottom: 8px;
     }
     .manage-item-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
       min-width: 0;
       flex: 1;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      word-break: break-word;
     }
-    .manage-item-url {
-      font-size: 0.76rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 260px;
+    .manage-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
     }
     .manage-actions {
       display: flex;
-      gap: 4px;
+      gap: 5px;
       align-items: center;
       flex-shrink: 0;
     }
@@ -260,7 +262,6 @@
   <div class="container">
     <div id="adminPanel" class="admin-panel">
       <h2>⚙️ 家長管理模式（新增 / 修改 / 刪除網頁）</h2>
-      <div id="editBanner" class="edit-banner"></div>
       <div class="form-row">
         <input id="inTitle" type="text" placeholder="網頁名稱（例如：自然第三單元）" />
         <input id="inSubject" type="text" placeholder="科目分類（例如：自然、國語、英文）" />
@@ -270,8 +271,7 @@
         <input id="inIcon" type="text" placeholder="圖示 Emoji（選填，例如：🔬）" />
       </div>
       <div class="btn-row">
-        <button id="submitBtn" class="btn btn-primary" onclick="saveForm()">＋ 新增學習卡片</button>
-        <button id="cancelEditBtn" class="btn btn-gray" style="display:none;" onclick="cancelEdit()">取消編輯</button>
+        <button class="btn btn-primary" onclick="addItem()">＋ 新增學習卡片</button>
         <button class="btn btn-green" onclick="copySyncCode()">📋 複製同步清單程式碼</button>
         <button class="btn btn-gray" onclick="resetDefault()">↺ 還原預設</button>
       </div>
@@ -291,11 +291,66 @@
       { title: "英文單字 1200", subject: "英文", url: "https://share.gemini.google/AqjY5lHuO1NO", icon: "🎯" }
     ];
 
+    // 科目專屬色系庫（主色、深字色、標籤底色、圖示底色）
+    const PALETTES = [
+      { main: "#059669", dark: "#065f46", light: "#d1fae5", soft: "#ecfdf5" }, // 0: 翠綠（自然）
+      { main: "#ea580c", dark: "#9a3412", light: "#ffedd5", soft: "#fff7ed" }, // 1: 暖橘（國語）
+      { main: "#2563eb", dark: "#1e40af", light: "#dbeafe", soft: "#eff6ff" }, // 2: 寶藍（英文）
+      { main: "#7c3aed", dark: "#5b21b6", light: "#ede9fe", soft: "#f5f3ff" }, // 3: 紫羅蘭（教育部英文單字）
+      { main: "#db2777", dark: "#9d174d", light: "#fce7f3", soft: "#fdf2f8" }, // 4: 玫瑰粉
+      { main: "#0d9488", dark: "#115e59", light: "#ccfbf1", soft: "#f0fdfa" }, // 5: 青綠色（社會）
+      { main: "#d97706", dark: "#92400e", light: "#fef3c7", soft: "#fffbeb" }, // 6: 琥珀黃（數學）
+      { main: "#4f46e5", dark: "#3730a3", light: "#e0e7ff", soft: "#eef2ff" }  // 7: 靛藍色
+    ];
+
+    const PRESET_COLOR_INDEX = {
+      "自然": 0,
+      "國語": 1,
+      "英文": 2,
+      "教育部英文單字": 3,
+      "社會": 5,
+      "數學": 6
+    };
+
     const STORAGE_KEY = "kids_learning_hub_v1";
     let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || [...DEFAULT_ITEMS];
     let currentSubject = "全部";
     let adminUnlocked = false;
     let editingIndex = -1;
+
+    function buildSubjectColorMap() {
+      const uniqueSubjects = [...new Set(items.map(i => i.subject))];
+      const usedIndices = new Set();
+      const map = {};
+
+      uniqueSubjects.forEach(sub => {
+        if (PRESET_COLOR_INDEX[sub] !== undefined) {
+          map[sub] = PALETTES[PRESET_COLOR_INDEX[sub]];
+          usedIndices.add(PRESET_COLOR_INDEX[sub]);
+        }
+      });
+
+      let fallbackCursor = 0;
+      uniqueSubjects.forEach(sub => {
+        if (!map[sub]) {
+          let chosen = -1;
+          for (let i = 0; i < PALETTES.length; i++) {
+            if (!usedIndices.has(i)) {
+              chosen = i;
+              usedIndices.add(i);
+              break;
+            }
+          }
+          if (chosen === -1) {
+            chosen = fallbackCursor % PALETTES.length;
+            fallbackCursor++;
+          }
+          map[sub] = PALETTES[chosen];
+        }
+      });
+
+      return map;
+    }
 
     function escapeHtml(str) {
       return String(str)
@@ -314,7 +369,7 @@
     function toggleAdmin() {
       const panel = document.getElementById("adminPanel");
       if (panel.classList.contains("open")) {
-        cancelEdit();
+        editingIndex = -1;
         panel.classList.remove("open");
         return;
       }
@@ -330,52 +385,7 @@
       renderManageList();
     }
 
-    function clearInputs() {
-      document.getElementById("inTitle").value = "";
-      document.getElementById("inSubject").value = "";
-      document.getElementById("inUrl").value = "";
-      document.getElementById("inIcon").value = "";
-    }
-
-    function startEdit(idx) {
-      editingIndex = idx;
-      const item = items[idx];
-      document.getElementById("inTitle").value = item.title;
-      document.getElementById("inSubject").value = item.subject;
-      document.getElementById("inUrl").value = item.url;
-      document.getElementById("inIcon").value = item.icon;
-
-      const banner = document.getElementById("editBanner");
-      banner.textContent = "✏️ 正在編輯：「" + item.title + "」（修改下方欄位後按儲存即可）";
-      banner.classList.add("active");
-
-      const submitBtn = document.getElementById("submitBtn");
-      submitBtn.textContent = "💾 儲存修改";
-      submitBtn.className = "btn btn-amber";
-
-      document.getElementById("cancelEditBtn").style.display = "inline-block";
-      renderManageList();
-
-      document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    function cancelEdit() {
-      editingIndex = -1;
-      clearInputs();
-
-      const banner = document.getElementById("editBanner");
-      banner.textContent = "";
-      banner.classList.remove("active");
-
-      const submitBtn = document.getElementById("submitBtn");
-      submitBtn.textContent = "＋ 新增學習卡片";
-      submitBtn.className = "btn btn-primary";
-
-      document.getElementById("cancelEditBtn").style.display = "none";
-      renderManageList();
-    }
-
-    function saveForm() {
+    function addItem() {
       const title = document.getElementById("inTitle").value.trim();
       const subject = document.getElementById("inSubject").value.trim() || "其他";
       const url = document.getElementById("inUrl").value.trim();
@@ -386,25 +396,46 @@
         return;
       }
 
-      if (editingIndex >= 0 && editingIndex < items.length) {
-        items[editingIndex] = { title, subject, url, icon };
-        saveItems();
-        cancelEdit();
-      } else {
-        items.push({ title, subject, url, icon });
-        clearInputs();
-        saveItems();
-        renderManageList();
+      items.push({ title, subject, url, icon });
+      document.getElementById("inTitle").value = "";
+      document.getElementById("inSubject").value = "";
+      document.getElementById("inUrl").value = "";
+      document.getElementById("inIcon").value = "";
+      saveItems();
+      renderManageList();
+    }
+
+    function startEdit(idx) {
+      editingIndex = idx;
+      renderManageList();
+    }
+
+    function cancelEdit() {
+      editingIndex = -1;
+      renderManageList();
+    }
+
+    function saveRowEdit(idx) {
+      const title = document.getElementById("editTitle").value.trim();
+      const subject = document.getElementById("editSubject").value.trim() || "其他";
+      const url = document.getElementById("editUrl").value.trim();
+      const icon = document.getElementById("editIcon").value.trim() || "📘";
+
+      if (!title || !url) {
+        alert("「網頁名稱」與「學習網址」不能空白喔！");
+        return;
       }
+
+      items[idx] = { title, subject, url, icon };
+      editingIndex = -1;
+      saveItems();
+      renderManageList();
     }
 
     function removeItem(idx) {
       if (!confirm("確定要刪除「" + items[idx].title + "」嗎？")) return;
-      if (editingIndex === idx) {
-        cancelEdit();
-      } else if (editingIndex > idx) {
-        editingIndex--;
-      }
+      if (editingIndex === idx) editingIndex = -1;
+      else if (editingIndex > idx) editingIndex--;
       items.splice(idx, 1);
       saveItems();
       renderManageList();
@@ -428,7 +459,7 @@
       if (!confirm("確定要清除本機修改，還原成預設清單嗎？")) return;
       localStorage.removeItem(STORAGE_KEY);
       items = [...DEFAULT_ITEMS];
-      cancelEdit();
+      editingIndex = -1;
       render();
       renderManageList();
     }
@@ -443,30 +474,78 @@
     }
 
     function renderManageList() {
+      const colorMap = buildSubjectColorMap();
       const list = document.getElementById("manageList");
-      list.innerHTML = items.map((it, i) => `
-        <div class="manage-item ${i === editingIndex ? "editing" : ""}">
-          <div class="manage-item-info">
-            <span>${escapeHtml(it.icon)} <strong>[${escapeHtml(it.subject)}]</strong> ${escapeHtml(it.title)}</span>
-            <span class="manage-item-url">${escapeHtml(it.url)}</span>
+      list.innerHTML = items.map((it, i) => {
+        const theme = colorMap[it.subject] || PALETTES[2];
+        if (i === editingIndex) {
+          return `
+            <div class="manage-item editing">
+              <div class="edit-row-title">✏️ 修改第 ${i + 1} 項內容：</div>
+              <div class="form-row">
+                <input id="editTitle" type="text" placeholder="網頁名稱" />
+                <input id="editSubject" type="text" placeholder="科目分類" />
+              </div>
+              <div class="form-row">
+                <input id="editUrl" type="url" placeholder="學習網址（https://...）" />
+                <input id="editIcon" type="text" placeholder="圖示 Emoji" />
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-amber" onclick="saveRowEdit(${i})">💾 儲存修改</button>
+                <button class="btn btn-gray" style="padding:8px 14px;font-size:0.88rem;" onclick="cancelEdit()">取消</button>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="manage-item" style="border-left: 4px solid ${theme.main};">
+            <div class="manage-item-info">
+              <span>${escapeHtml(it.icon)}</span>
+              <span class="manage-badge" style="background:${theme.light};color:${theme.dark};">${escapeHtml(it.subject)}</span>
+              <strong>${escapeHtml(it.title)}</strong>
+            </div>
+            <div class="manage-actions">
+              <button class="btn btn-edit" onclick="startEdit(${i})">編輯</button>
+              <button class="btn btn-gray" style="padding:5px 8px;" onclick="moveItem(${i},-1)">↑</button>
+              <button class="btn btn-gray" style="padding:5px 8px;" onclick="moveItem(${i},1)">↓</button>
+              <button class="btn btn-red" onclick="removeItem(${i})">刪除</button>
+            </div>
           </div>
-          <div class="manage-actions">
-            <button class="btn btn-edit" onclick="startEdit(${i})">編輯</button>
-            <button class="btn btn-gray" style="padding:5px 8px;" onclick="moveItem(${i},-1)">↑</button>
-            <button class="btn btn-gray" style="padding:5px 8px;" onclick="moveItem(${i},1)">↓</button>
-            <button class="btn btn-red" onclick="removeItem(${i})">刪除</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
+
+      if (editingIndex >= 0 && items[editingIndex]) {
+        document.getElementById("editTitle").value = items[editingIndex].title;
+        document.getElementById("editSubject").value = items[editingIndex].subject;
+        document.getElementById("editUrl").value = items[editingIndex].url;
+        document.getElementById("editIcon").value = items[editingIndex].icon;
+      }
     }
 
     function render() {
+      const colorMap = buildSubjectColorMap();
       const subjects = ["全部", ...new Set(items.map(i => i.subject))];
       if (!subjects.includes(currentSubject)) currentSubject = "全部";
 
-      document.getElementById("tabs").innerHTML = subjects.map(sub => `
-        <button class="tab ${sub === currentSubject ? "active" : ""}" onclick="selectSubject('${escapeHtml(sub)}')">${escapeHtml(sub)}</button>
-      `).join("");
+      document.getElementById("tabs").innerHTML = subjects.map(sub => {
+        const isActive = sub === currentSubject;
+        if (sub === "全部") {
+          const style = isActive
+            ? "background:#1e293b;border-color:#1e293b;color:#fff;"
+            : "background:#fff;border-color:#cbd5e1;color:#1e293b;";
+          return `<button class="tab ${isActive ? "active" : ""}" style="${style}" onclick="selectSubject('全部')">全部</button>`;
+        }
+        const theme = colorMap[sub] || PALETTES[2];
+        const style = isActive
+          ? `background:${theme.main};border-color:${theme.main};color:#fff;`
+          : `background:#fff;border-color:${theme.light};color:${theme.dark};`;
+        const dotColor = isActive ? "#fff" : theme.main;
+        return `
+          <button class="tab ${isActive ? "active" : ""}" style="${style}" onclick="selectSubject('${escapeHtml(sub)}')">
+            <span class="tab-dot" style="background:${dotColor};"></span>${escapeHtml(sub)}
+          </button>
+        `;
+      }).join("");
 
       const filtered = currentSubject === "全部" ? items : items.filter(i => i.subject === currentSubject);
       const grid = document.getElementById("grid");
@@ -476,16 +555,19 @@
         return;
       }
 
-      grid.innerHTML = filtered.map(it => `
-        <a class="card" href="${escapeHtml(it.url)}" target="_blank" rel="noopener">
-          <div class="icon-box">${escapeHtml(it.icon)}</div>
-          <div class="card-info">
-            <span class="badge">${escapeHtml(it.subject)}</span>
-            <h3 class="card-title">${escapeHtml(it.title)}</h3>
-          </div>
-          <div class="arrow">›</div>
-        </a>
-      `).join("");
+      grid.innerHTML = filtered.map(it => {
+        const theme = colorMap[it.subject] || PALETTES[2];
+        return `
+          <a class="card" style="border-left-color:${theme.main};" href="${escapeHtml(it.url)}" target="_blank" rel="noopener">
+            <div class="icon-box" style="background:${theme.soft};border-color:${theme.light};">${escapeHtml(it.icon)}</div>
+            <div class="card-info">
+              <span class="badge" style="background:${theme.light};color:${theme.dark};">${escapeHtml(it.subject)}</span>
+              <h3 class="card-title">${escapeHtml(it.title)}</h3>
+            </div>
+            <div class="arrow" style="color:${theme.main};">›</div>
+          </a>
+        `;
+      }).join("");
     }
 
     function selectSubject(sub) {
